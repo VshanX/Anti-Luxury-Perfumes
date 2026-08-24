@@ -6,10 +6,15 @@ import Reveal from "./Reveal";
 export default function Newsletter() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email) return;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+    setError("");
     setSubmitted(true);
   }
 
@@ -56,6 +61,7 @@ export default function Newsletter() {
                   </button>
                 </form>
               )}
+              {error && <p role="alert" className="mt-2 text-xs text-gold-light">{error}</p>}
             </div>
             <motion.div
               animate={{ y: [0, -8, 0] }}

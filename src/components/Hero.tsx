@@ -83,14 +83,14 @@ export default function Hero() {
                 </span>
               </a>
             </Magnetic>
-            <button type="button" data-cursor-hover className="flex items-center gap-3 text-sm font-medium text-ink">
+            <a href="#journal" data-cursor-hover className="flex items-center gap-3 text-sm font-medium text-ink">
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/20 transition-transform hover:scale-105">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </span>
               Watch Story
-            </button>
+            </a>
           </motion.div>
         </motion.div>
 

@@ -1,10 +1,10 @@
 import Reveal from "./Reveal";
 
 const columns = [
-  { title: "Shop", links: ["All Collection", "Best Sellers", "New Arrivals"] },
-  { title: "About", links: ["Our Story", "Ingredients", "Craftsmanship"] },
-  { title: "Help", links: ["FAQ", "Shipping", "Returns"] },
-  { title: "Follow Us", links: ["Instagram", "Facebook", "Pinterest"] },
+  { title: "Shop", links: [{ label: "All Collection", href: "#collection" }, { label: "Best Sellers", href: "#bestsellers" }, { label: "New Arrivals", href: "#collection" }] },
+  { title: "About", links: [{ label: "Our Story", href: "#about" }, { label: "Ingredients", href: "#about" }, { label: "Craftsmanship", href: "#journal" }] },
+  { title: "Help", links: [{ label: "FAQ", href: "#contact" }, { label: "Shipping", href: "#contact" }, { label: "Returns", href: "#contact" }] },
+  { title: "Follow Us", links: [{ label: "Instagram", href: "https://instagram.com" }, { label: "Facebook", href: "https://facebook.com" }, { label: "Pinterest", href: "https://pinterest.com" }] },
 ];
 
 export default function Footer() {
@@ -24,9 +24,9 @@ export default function Footer() {
                 <p className="text-sm font-medium text-ink">{col.title}</p>
                 <ul className="mt-4 space-y-2.5 text-sm text-ink-soft">
                   {col.links.map((link) => (
-                    <li key={link}>
-                      <a href="#contact" data-cursor-hover className="transition-colors hover:text-rose-deep">
-                        {link}
+                        <li key={link.label}>
+                          <a href={link.href} data-cursor-hover className="transition-colors hover:text-rose-deep">
+                            {link.label}
                       </a>
                     </li>
                   ))}
@@ -38,8 +38,8 @@ export default function Footer() {
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-black/5 pt-6 text-xs text-ink-soft sm:flex-row">
             <p>© 2026 Anti. All rights reserved.</p>
             <div className="flex gap-6">
-              <a href="#contact" className="hover:text-rose-deep">Privacy Policy</a>
-              <a href="#contact" className="hover:text-rose-deep">Terms &amp; Conditions</a>
+              <a href="#journal" className="hover:text-rose-deep">Privacy Policy</a>
+              <a href="#journal" className="hover:text-rose-deep">Terms &amp; Conditions</a>
             </div>
           </div>
         </>

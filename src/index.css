@@ -22,6 +22,16 @@
   --color-noir: #200c13;
 }
 
+:root.dark {
+  --color-cream: #211318;
+  --color-cream-deep: #321d25;
+  --color-blush: #57303d;
+  --color-champagne: #59452f;
+  --color-ink: #f8e9e4;
+  --color-ink-soft: #c5aeb0;
+  --color-noir: #12090d;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -32,7 +42,13 @@ body {
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
+
+.dark .bg-white\/70 { background-color: rgba(57, 31, 40, 0.72); }
+.dark .bg-white { background-color: #432631; }
+.dark .border-black\/5 { border-color: rgba(255, 255, 255, 0.1); }
+.dark .border-black\/10 { border-color: rgba(255, 255, 255, 0.16); }
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);

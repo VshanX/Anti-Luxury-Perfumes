@@ -10,15 +10,18 @@ import ArtBanner from "./components/ArtBanner";
 import Testimonial from "./components/Testimonial";
 import TrustStrip from "./components/TrustStrip";
 import Newsletter from "./components/Newsletter";
+import Journal from "./components/Journal";
 import Footer from "./components/Footer";
 import Cursor from "./components/Cursor";
 import GrainOverlay from "./components/GrainOverlay";
 import ScrollProgress from "./components/ScrollProgress";
 import PageLoader from "./components/PageLoader";
+import { StoreProvider } from "./components/StoreContext";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-cream text-ink">
+    <StoreProvider>
+      <div className="min-h-screen bg-cream text-ink">
       <PageLoader />
       <GrainOverlay />
       <Cursor />
@@ -35,9 +38,11 @@ export default function App() {
         <ArtBanner />
         <Testimonial />
         <TrustStrip />
+        <Journal />
         <Newsletter />
       </main>
       <Footer />
-    </div>
+      </div>
+    </StoreProvider>
   );
 }

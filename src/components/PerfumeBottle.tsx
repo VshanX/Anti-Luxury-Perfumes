@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 interface PerfumeBottleProps {
   glass?: string;
   glassDeep?: string;
@@ -22,7 +24,8 @@ export default function PerfumeBottle({
   sublabel,
   className = "",
 }: PerfumeBottleProps) {
-  const gid = `${glass}-${cap}`.replace(/[^a-zA-Z0-9]/g, "");
+  const instanceId = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const gid = `${instanceId}-${glass}-${cap}`.replace(/[^a-zA-Z0-9]/g, "");
 
   return (
     <svg
