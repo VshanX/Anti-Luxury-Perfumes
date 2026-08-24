@@ -93,7 +93,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Magnetic className="hidden md:block">
+          <Magnetic className="!hidden md:!block">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
